@@ -37,7 +37,7 @@
   "hooks": {},
   "statusLine": {
     "type": "command",
-    "command": "npx ccusage@latest statusline"
+    "command": "~/.claude/statusline.py"
   },
   "enabledPlugins": {
     "code-review@claude-plugins-official": true,
