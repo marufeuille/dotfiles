@@ -4,22 +4,17 @@
   },
   "permissions": {
     "allow": [
-      "Bash(uv:*)",
       "Bash(ls:*)",
-      "Bash(python -m pytest:*)",
-      "Bash(uv sync:*)",
-      "Bash(uv run python:*)",
-      "Bash(uv run pytest:*)",
-      "Bash(uv pip install:*)",
-      "Bash(git checkout:*)",
-      "Bash(git clean:*)",
-      "Bash(obsidian:*)",
-      "Bash(wait-for-approval:*)",
-      "Bash(gh:*)",
-      "Bash(git:*)",
-      "Bash(curl:*)",
-      "Bash(export:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(sort:*)",
+      "Bash(jq:*)",
       "Bash(echo:*)",
+      "Bash(obsidian:*)",
       "mcp__pencil"
     ],
     "deny": [
@@ -38,7 +33,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "claude-fable-5[1m]",
   "hooks": {},
   "statusLine": {
     "type": "command",
