@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Claude Code statusline.
 
-表示: [モデル] | 🌿 branch | 5h/7d 使用率 | 💰 コスト | ⏱️ 経過時間 | 📅 次の予定
+表示: 🤖 モデル | 🌿 branch | 5h/7d 使用率 | 💰 コスト | ⏱️ 経過時間 | 📅 次の予定
 
 カレンダーは gws CLI で取得し、~/.claude/cache/statusline-calendar.json に
 CACHE_TTL_SEC 秒キャッシュする(statusline は高頻度で呼ばれるため毎回は叩かない)。
@@ -102,19 +102,44 @@ def format_event(event):
     return f"📅 {event['summary']} ({when})"
 
 
+def format_remaining(resets_at):
+    """Unix epoch 秒の resets_at から残り時間文字列を返す。無効・過去なら None。"""
+    try:
+        resets_at = float(resets_at)
+    except (TypeError, ValueError):
+        return None
+    remaining = int(resets_at - datetime.now(timezone.utc).timestamp())
+    if remaining <= 0:
+        return None
+    hours = remaining // 3600
+    minutes = (remaining % 3600) // 60
+    return f"{hours}h {minutes}min"
+
+
+def format_five_hour(five_hour):
+    """5h 使用率表示。resets_at が未来なら残り時間を括弧付きで付ける。"""
+    used = five_hour.get("used_percentage")
+    if used is None:
+        return None
+    remaining = format_remaining(five_hour.get("resets_at"))
+    if remaining:
+        return f"5h: {used:.0f}% ({remaining})"
+    return f"5h: {used:.0f}%"
+
+
 def build_statusline(data):
-    parts = [f"[{data['model']['display_name']}]"]
+    parts = [f"🤖 {data['model']['display_name']}"]
 
     workspace = data.get("workspace", {}).get("current_dir") or data.get("cwd")
     branch = get_git_branch(workspace)
     if branch:
         parts.append(f"🌿 {branch}")
 
-    rate = data.get("rate_limits", {})
-    five_h = rate.get("five_hour", {}).get("used_percentage")
-    week = rate.get("seven_day", {}).get("used_percentage")
-    if five_h is not None:
-        parts.append(f"5h: {five_h:.0f}%")
+    rate = data.get("rate_limits") or {}
+    five = format_five_hour(rate.get("five_hour") or {})
+    if five:
+        parts.append(five)
+    week = (rate.get("seven_day") or {}).get("used_percentage")
     if week is not None:
         parts.append(f"7d: {week:.0f}%")
 

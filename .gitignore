@@ -1,6 +1,7 @@
-# Claude Code: 状態・履歴・キャッシュ・機密は管理しない（settings.json / statusline.py のみ許可）
+# Claude Code: 状態・履歴・キャッシュ・機密は管理しない（settings.json / statusline*.py のみ許可）
 .claude/*
 !.claude/settings.json
 !.claude/statusline.py
+!.claude/test_statusline.py
 .claude.json
 .claude.json.backup
