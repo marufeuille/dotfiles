@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Claude Code statusline.
 
-表示: 🤖: モデル | 🌿 branch | 5h/7d 使用率 | 💰 コスト | ⏱️ 経過時間 | 📅 次の予定
+表示: 🤖 モデル | 🌿 branch | 5h/7d 使用率 | 💰 コスト | ⏱️ 経過時間 | 📅 次の予定
 
 カレンダーは gws CLI で取得し、~/.claude/cache/statusline-calendar.json に
 CACHE_TTL_SEC 秒キャッシュする(statusline は高頻度で呼ばれるため毎回は叩かない)。
@@ -128,7 +128,7 @@ def format_five_hour(five_hour):
 
 
 def build_statusline(data):
-    parts = [f"🤖: {data['model']['display_name']}"]
+    parts = [f"🤖 {data['model']['display_name']}"]
 
     workspace = data.get("workspace", {}).get("current_dir") or data.get("cwd")
     branch = get_git_branch(workspace)

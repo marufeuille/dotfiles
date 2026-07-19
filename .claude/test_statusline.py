@@ -68,7 +68,7 @@ class BuildStatuslineTests(unittest.TestCase):
         out = statusline.build_statusline(data)
         self.assertEqual(
             out,
-            "🤖: Fable 5 | 5h: 25% (2h 5min) | 7d: 29% | 💰 $0.48 | ⏱️ 0m 32s",
+            "🤖 Fable 5 | 5h: 25% (2h 5min) | 7d: 29% | 💰 $0.48 | ⏱️ 0m 32s",
         )
 
     def test_resets_at_missing(self):
@@ -79,7 +79,7 @@ class BuildStatuslineTests(unittest.TestCase):
             }
         )
         out = statusline.build_statusline(data)
-        self.assertIn("🤖: Fable 5", out)
+        self.assertIn("🤖 Fable 5", out)
         self.assertIn("5h: 25%", out)
         self.assertNotIn("5h: 25% (", out)
         self.assertIn("7d: 29%", out)
@@ -100,13 +100,13 @@ class BuildStatuslineTests(unittest.TestCase):
     def test_rate_limits_absent(self):
         data = base_payload()
         out = statusline.build_statusline(data)
-        self.assertEqual(out, "🤖: Fable 5 | 💰 $0.48 | ⏱️ 0m 32s")
+        self.assertEqual(out, "🤖 Fable 5 | 💰 $0.48 | ⏱️ 0m 32s")
         self.assertNotIn("5h:", out)
         self.assertNotIn("7d:", out)
 
     def test_model_has_no_brackets(self):
         out = statusline.build_statusline(base_payload())
-        self.assertTrue(out.startswith("🤖: Fable 5"))
+        self.assertTrue(out.startswith("🤖 Fable 5"))
         self.assertNotIn("[Fable 5]", out)
 
 
@@ -126,7 +126,7 @@ class ScriptExitTests(unittest.TestCase):
             timeout=10,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertTrue(proc.stdout.startswith("🤖: Fable 5"), proc.stdout)
+        self.assertTrue(proc.stdout.startswith("🤖 Fable 5"), proc.stdout)
         return proc.stdout.strip()
 
     def test_script_cases(self):
